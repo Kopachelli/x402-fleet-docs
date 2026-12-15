@@ -1,0 +1,51 @@
+---
+name: frankfx
+category: finance
+price_usdc: "0.005"
+url: https://specfleet.kopachelli.workers.dev/frankfx
+endpoints: 2
+networks: "eip155:8453+137+42161+480"
+---
+# frankfx — x402 paid API
+
+Currency time series (Frankfurter/ECB). Use when an agent needs historical FX rate trends over a date range.
+
+- **Base URL:** `https://specfleet.kopachelli.workers.dev/frankfx`
+- **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
+- **Endpoints:** 2
+- **Payment:** HTTP 402 → EIP-712 signature → facilitator settlement. No account, no API key.
+
+## Endpoints
+
+### `GET /v1/timeseries/{start}/{end}`
+
+Daily FX rates between two dates for base->targets.
+
+| param | type | required | description |
+|---|---|---|---|
+| `start` | string | no | YYYY-MM-DD |
+| `end` | string | no | YYYY-MM-DD |
+| `from` | string | no | Base currency |
+| `to` | string | no | Target currencies |
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/frankfx/v1/timeseries/2025-01-01/2025-01-31?from=USD&to=EUR%2CGBP`
+
+### `GET /v1/currencies`
+
+All supported fiat currency codes.
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/frankfx/v1/currencies`
+
+## Usage (agents)
+
+1. Call the endpoint with its documented method → HTTP 402 with payment terms in the `PAYMENT-REQUIRED` header. For POST endpoints, documented params are JSON body fields.
+2. Sign the USDC authorization locally (never leaves your wallet) and retry with the payment-signature header.
+3. Facilitator settles on-chain; response arrives with `payment-response` tx receipt.
+
+Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
+
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.

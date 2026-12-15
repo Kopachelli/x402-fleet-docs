@@ -1,0 +1,54 @@
+---
+name: openligadb
+category: football
+price_usdc: "0.005"
+url: https://specfleet.kopachelli.workers.dev/openligadb
+endpoints: 2
+networks: "eip155:8453+137+42161+480"
+---
+# openligadb — x402 paid API
+
+OpenLigaDB: German football (and other) league match data — fixtures, results, tables. Keyless.
+
+- **Base URL:** `https://specfleet.kopachelli.workers.dev/openligadb`
+- **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
+- **Endpoints:** 2
+- **Payment:** HTTP 402 → EIP-712 signature → facilitator settlement. No account, no API key.
+
+## Endpoints
+
+### `GET /v1/matchdata/{league}`
+
+All matches for a league id (e.g. bl1 = Bundesliga, bl2 = 2. Bundesliga, bl3, dfb).
+
+| param | type | required | description |
+|---|---|---|---|
+| `league` | string | no | League slug, e.g. bl1, bl2, bl3, dfb |
+| `season` | string | no | Season start year, e.g. 2025 |
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/openligadb/v1/matchdata/bl1`
+
+### `GET /v1/matchdata/{league}/{matchday}`
+
+Matches for a specific matchday of a league.
+
+| param | type | required | description |
+|---|---|---|---|
+| `league` | string | no | League slug |
+| `matchday` | string | no | Matchday number |
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/openligadb/v1/matchdata/bl1/1`
+
+## Usage (agents)
+
+1. Call the endpoint with its documented method → HTTP 402 with payment terms in the `PAYMENT-REQUIRED` header. For POST endpoints, documented params are JSON body fields.
+2. Sign the USDC authorization locally (never leaves your wallet) and retry with the payment-signature header.
+3. Facilitator settles on-chain; response arrives with `payment-response` tx receipt.
+
+Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
+
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.

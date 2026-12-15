@@ -1,0 +1,66 @@
+---
+name: tvmaze
+category: tv
+price_usdc: "0.005"
+url: https://specfleet.kopachelli.workers.dev/tvmaze
+endpoints: 3
+networks: "eip155:8453+137+42161+480"
+---
+# tvmaze — x402 paid API
+
+TV show database: search, schedule, episodes, cast (TVmaze). Use when an agent needs show metadata or air dates.
+
+- **Base URL:** `https://specfleet.kopachelli.workers.dev/tvmaze`
+- **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
+- **Endpoints:** 3
+- **Payment:** HTTP 402 → EIP-712 signature → facilitator settlement. No account, no API key.
+
+## Endpoints
+
+### `GET /v1/search`
+
+Search TV shows by title.
+
+| param | type | required | description |
+|---|---|---|---|
+| `q` | string | no |  |
+| `limit` | number | no |  |
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/tvmaze/v1/search?q=breaking%20bad&limit=5`
+
+### `GET /v1/schedule`
+
+TV episodes airing today (or by country/date).
+
+| param | type | required | description |
+|---|---|---|---|
+| `country` | string | no | ISO country code |
+| `date` | string | no | YYYY-MM-DD |
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/tvmaze/v1/schedule?country=US`
+
+### `GET /v1/show/{id}`
+
+Show details incl. episodes summary by TVmaze id.
+
+| param | type | required | description |
+|---|---|---|---|
+| `id` | number | no | TVmaze show id |
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/tvmaze/v1/show/82`
+
+## Usage (agents)
+
+1. Call the endpoint with its documented method → HTTP 402 with payment terms in the `PAYMENT-REQUIRED` header. For POST endpoints, documented params are JSON body fields.
+2. Sign the USDC authorization locally (never leaves your wallet) and retry with the payment-signature header.
+3. Facilitator settles on-chain; response arrives with `payment-response` tx receipt.
+
+Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
+
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.

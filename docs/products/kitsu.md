@@ -1,0 +1,67 @@
+---
+name: kitsu
+category: anime
+price_usdc: "0.005"
+url: https://specfleet.kopachelli.workers.dev/kitsu
+endpoints: 3
+networks: "eip155:8453+137+42161+480"
+---
+# kitsu — x402 paid API
+
+Kitsu anime/manga API (JSON:API): titles, ratings, episodes, characters, posters. Use when an agent needs anime catalog data.
+
+- **Base URL:** `https://specfleet.kopachelli.workers.dev/kitsu`
+- **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
+- **Endpoints:** 3
+- **Payment:** HTTP 402 → EIP-712 signature → facilitator settlement. No account, no API key.
+
+## Endpoints
+
+### `GET /v1/anime`
+
+Anime list; filter by text via ?text=. Pagination via page[limit]/page[offset] passthrough params.
+
+| param | type | required | description |
+|---|---|---|---|
+| `text` | string | no | Title search |
+| `page[limit]` | string | no |  |
+| `page[offset]` | string | no |  |
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/kitsu/v1/anime?text=naruto&page[limit]=3`
+
+### `GET /v1/anime/{id}`
+
+Anime detail by numeric id.
+
+| param | type | required | description |
+|---|---|---|---|
+| `id` | string | no |  |
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/kitsu/v1/anime/1`
+
+### `GET /v1/manga`
+
+Manga list; filter by text.
+
+| param | type | required | description |
+|---|---|---|---|
+| `text` | string | no |  |
+| `page[limit]` | string | no |  |
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/kitsu/v1/manga?text=berserk&page[limit]=3`
+
+## Usage (agents)
+
+1. Call the endpoint with its documented method → HTTP 402 with payment terms in the `PAYMENT-REQUIRED` header. For POST endpoints, documented params are JSON body fields.
+2. Sign the USDC authorization locally (never leaves your wallet) and retry with the payment-signature header.
+3. Facilitator settles on-chain; response arrives with `payment-response` tx receipt.
+
+Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
+
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.

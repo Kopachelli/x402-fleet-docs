@@ -1,0 +1,54 @@
+---
+name: bsky
+category: social
+price_usdc: "0.005"
+url: https://specfleet.kopachelli.workers.dev/bsky
+endpoints: 2
+networks: "eip155:8453+137+42161+480"
+---
+# bsky — x402 paid API
+
+Bluesky public profiles and posts (public AT Protocol API, no auth). Use when an agent needs social profile data or post search.
+
+- **Base URL:** `https://specfleet.kopachelli.workers.dev/bsky`
+- **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
+- **Endpoints:** 2
+- **Payment:** HTTP 402 → EIP-712 signature → facilitator settlement. No account, no API key.
+
+## Endpoints
+
+### `GET /v1/profile/{actor}`
+
+Bluesky profile for a handle or DID, e.g. bsky.app.
+
+| param | type | required | description |
+|---|---|---|---|
+| `actor` | string | no | Handle like user.bsky.social or DID |
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/bsky/v1/profile/bsky.app`
+
+### `GET /v1/search`
+
+Search Bluesky posts by keyword.
+
+| param | type | required | description |
+|---|---|---|---|
+| `q` | string | no | Search query |
+| `limit` | number | no | Max posts |
+| `sort` | string | no | Ranking |
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/bsky/v1/search?q=AI%20agents&limit=10&sort=top`
+
+## Usage (agents)
+
+1. Call the endpoint with its documented method → HTTP 402 with payment terms in the `PAYMENT-REQUIRED` header. For POST endpoints, documented params are JSON body fields.
+2. Sign the USDC authorization locally (never leaves your wallet) and retry with the payment-signature header.
+3. Facilitator settles on-chain; response arrives with `payment-response` tx receipt.
+
+Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
+
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.

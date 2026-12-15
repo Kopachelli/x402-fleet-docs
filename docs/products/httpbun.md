@@ -1,0 +1,72 @@
+---
+name: httpbun
+category: http
+price_usdc: "0.005"
+url: https://specfleet.kopachelli.workers.dev/httpbun
+endpoints: 5
+networks: "eip155:8453+137+42161+480"
+---
+# httpbun — x402 paid API
+
+HTTP request echo/introspection endpoint (httpbun.com) - headers, args, IP, user-agent, arbitrary path echo
+
+- **Base URL:** `https://specfleet.kopachelli.workers.dev/httpbun`
+- **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
+- **Endpoints:** 5
+- **Payment:** HTTP 402 → EIP-712 signature → facilitator settlement. No account, no API key.
+
+## Endpoints
+
+### `GET /v1/get`
+
+Echo request args, headers, origin, url
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/httpbun/v1/get`
+
+### `GET /v1/headers`
+
+Return request headers as JSON
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/httpbun/v1/headers`
+
+### `GET /v1/ip`
+
+Return the caller's apparent IP
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/httpbun/v1/ip`
+
+### `GET /v1/user-agent`
+
+Return the request's User-Agent
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/httpbun/v1/user-agent`
+
+### `GET /v1/anything/{path}`
+
+Echo any path: returns method, args, headers, origin, url
+
+| param | type | required | description |
+|---|---|---|---|
+| `path` | string | no | Path to echo, e.g. test/path |
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/httpbun/v1/anything/test%2Fpath`
+
+## Usage (agents)
+
+1. Call the endpoint with its documented method → HTTP 402 with payment terms in the `PAYMENT-REQUIRED` header. For POST endpoints, documented params are JSON body fields.
+2. Sign the USDC authorization locally (never leaves your wallet) and retry with the payment-signature header.
+3. Facilitator settles on-chain; response arrives with `payment-response` tx receipt.
+
+Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
+
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.

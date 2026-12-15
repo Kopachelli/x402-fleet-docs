@@ -1,0 +1,41 @@
+---
+name: wikimedia
+category: images
+price_usdc: "0.005"
+url: https://specfleet.kopachelli.workers.dev/wikimedia
+endpoints: 1
+networks: "eip155:8453+137+42161+480"
+---
+# wikimedia — x402 paid API
+
+Wikimedia Commons API: search freely-licensed images/files by keyword. Free, no key.
+
+- **Base URL:** `https://specfleet.kopachelli.workers.dev/wikimedia`
+- **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
+- **Endpoints:** 1
+- **Payment:** HTTP 402 → EIP-712 signature → facilitator settlement. No account, no API key.
+
+## Endpoints
+
+### `GET /v1/images`
+
+Search Commons media files. Returns titles + thumbnail URLs.
+
+| param | type | required | description |
+|---|---|---|---|
+| `search` | string | no |  |
+| `limit` | string | no |  |
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/wikimedia/v1/images?search=eiffel%20tower&limit=5`
+
+## Usage (agents)
+
+1. Call the endpoint with its documented method → HTTP 402 with payment terms in the `PAYMENT-REQUIRED` header. For POST endpoints, documented params are JSON body fields.
+2. Sign the USDC authorization locally (never leaves your wallet) and retry with the payment-signature header.
+3. Facilitator settles on-chain; response arrives with `payment-response` tx receipt.
+
+Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
+
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.

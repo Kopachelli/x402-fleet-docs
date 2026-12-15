@@ -1,0 +1,42 @@
+---
+name: airquality
+category: air-quality
+price_usdc: "0.005"
+url: https://specfleet.kopachelli.workers.dev/airquality
+endpoints: 1
+networks: "eip155:8453+137+42161+480"
+---
+# airquality — x402 paid API
+
+Air quality index and pollutants (Open-Meteo Air Quality API, free). Use when an agent needs AQI, PM2.5, ozone for coordinates.
+
+- **Base URL:** `https://specfleet.kopachelli.workers.dev/airquality`
+- **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
+- **Endpoints:** 1
+- **Payment:** HTTP 402 → EIP-712 signature → facilitator settlement. No account, no API key.
+
+## Endpoints
+
+### `GET /v1/aq`
+
+Current AQI + pollutant concentrations for lat/lon.
+
+| param | type | required | description |
+|---|---|---|---|
+| `lat` | number | no |  |
+| `lon` | number | no |  |
+| `hourly` | string | no | Comma-separated hourly vars, e.g. pm2_5,us_aqi |
+
+Example:
+
+`GET https://specfleet.kopachelli.workers.dev/airquality/v1/aq?lat=52.52&lon=13.41&hourly=us_aqi%2Cpm2_5`
+
+## Usage (agents)
+
+1. Call the endpoint with its documented method → HTTP 402 with payment terms in the `PAYMENT-REQUIRED` header. For POST endpoints, documented params are JSON body fields.
+2. Sign the USDC authorization locally (never leaves your wallet) and retry with the payment-signature header.
+3. Facilitator settles on-chain; response arrives with `payment-response` tx receipt.
+
+Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
+
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.
