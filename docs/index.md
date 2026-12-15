@@ -2,6 +2,8 @@
 
 476 pay-per-call API products for AI agents, USDC-settled via x402. Each page: endpoints, params, examples.
 
+Use the free job-based endpoint search first: `https://x402-catalog.kopachelli.workers.dev/v1/search?q=<job>`. The full machine catalog is at `/v1/catalog`.
+
 
 ## academic (2)
 

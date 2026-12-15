@@ -56,7 +56,7 @@ for (const p of products) {
     }
   }
   lines.push("## Usage (agents)", "",
-    "1. Call the endpoint with its documented method → HTTP 402 with payment terms in the `PAYMENT-REQUIRED` header. For POST endpoints, documented params are JSON body fields.",
+    "1. Find the endpoint with the free fleet search `/v1/search?q=<job>` when needed, then call it with its documented method → HTTP 402 with payment terms in the `PAYMENT-REQUIRED` header. For POST endpoints, documented params are JSON body fields.",
     "2. Sign the USDC authorization locally (never leaves your wallet) and retry with the payment-signature header.",
     "3. Facilitator settles on-chain; response arrives with `payment-response` tx receipt.", "",
     "Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.", "",
@@ -65,7 +65,13 @@ for (const p of products) {
   (byCat[p.category ?? "general"] ??= []).push(p.name);
 }
 
-let idx = `# x402 fleet — product index\n\n${products.length} pay-per-call API products for AI agents, USDC-settled via x402. Each page: endpoints, params, examples.\n\n`;
+let idx = `# x402 fleet — product index
+
+${products.length} pay-per-call API products for AI agents, USDC-settled via x402. Each page: endpoints, params, examples.
+
+Use the free job-based endpoint search first: \`https://x402-catalog.kopachelli.workers.dev/v1/search?q=<job>\`. The full machine catalog is at \`/v1/catalog\`.
+
+`;
 for (const c of Object.keys(byCat).sort()) {
   idx += `\n## ${c} (${byCat[c].length})\n\n`;
   for (const n of byCat[c].sort()) idx += `- [${n}](products/${n}.md)\n`;

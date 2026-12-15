@@ -5,6 +5,7 @@ Public product documentation for the Kopachelli **x402 paid-API fleet**: 476 pay
 The fleet covers government open data, scientific APIs, finance, crypto, weather, geocoding, news, LLM/media models, agent utilities, and premium multi-source intelligence bundles. Most endpoints cost $0.005 per call; premium analysis products cost more. Payment is the authentication: no accounts, no subscriptions, and no upstream API keys.
 
 - **Product index:** [docs/index.md](docs/index.md)
+- **Job-based endpoint search:** <https://x402-catalog.kopachelli.workers.dev/v1/search?q=weather%20forecast>
 - **Live machine catalog:** <https://x402-catalog.kopachelli.workers.dev/v1/catalog>
 - **llms.txt:** <https://x402-catalog.kopachelli.workers.dev/llms.txt>
 - **MCP server:** <https://github.com/Kopachelli/x402-mcp>
@@ -33,10 +34,12 @@ The `brief` product fuses complementary upstreams and returns machine-readable s
 
 ## Payment model
 
-1. Call an endpoint with its documented method and parameters.
+1. Find the endpoint with `/v1/search?q=<job>` or these product pages, then call it with its documented method and parameters.
 2. Receive HTTP 402 with x402 payment terms in the `PAYMENT-REQUIRED` header.
 3. Sign a USDC authorization locally and retry with the payment header.
 4. The facilitator settles on-chain and the endpoint returns data plus a payment receipt.
+
+Some products have dynamic or tiered pricing, shown as a range in catalog data. Search hits include `price_type`; the HTTP 402 `PAYMENT-REQUIRED` amount is always the authoritative exact quote. The MCP server surfaces that amount as `x402_cost` before payment.
 
 Production endpoints use real USDC on Base, Polygon, Arbitrum, or World Chain. Do not configure a mainnet payer key unless you intend to spend real USDC.
 

@@ -41,7 +41,7 @@ Example:
 
 ## Usage (agents)
 
-1. Call the endpoint with its documented method → HTTP 402 with payment terms in the `PAYMENT-REQUIRED` header. For POST endpoints, documented params are JSON body fields.
+1. Find the endpoint with the free fleet search `/v1/search?q=<job>` when needed, then call it with its documented method → HTTP 402 with payment terms in the `PAYMENT-REQUIRED` header. For POST endpoints, documented params are JSON body fields.
 2. Sign the USDC authorization locally (never leaves your wallet) and retry with the payment-signature header.
 3. Facilitator settles on-chain; response arrives with `payment-response` tx receipt.
 
