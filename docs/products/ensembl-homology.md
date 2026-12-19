@@ -8,7 +8,7 @@ networks: "eip155:8453+137+42161+480"
 ---
 # ensembl-homology — x402 paid API
 
-Ensembl Compara homology REST API: orthologs, paralogs and gene trees across species for any gene symbol or stable ID.
+Use when an agent needs orthologs or paralogs - evolutionary equivalent genes across species - from Ensembl Compara homology data.
 
 - **Base URL:** `https://specfleet.kopachelli.workers.dev/ensembl-homology`
 - **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
@@ -39,4 +39,4 @@ Example:
 
 Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
 
-Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 465 pay-per-call API products for AI agents.

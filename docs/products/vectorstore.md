@@ -8,7 +8,7 @@ networks: "eip155:8453"
 ---
 # vectorstore — x402 paid API
 
-Document store + full-text search (D1 FTS5 BM25); embeddings planned
+Use when an agent needs persistent memory across sessions: store documents in a namespace now, retrieve them by full-text search later, without standing up any infrastructure. Pay-per-call storage and search, free namespace listing.
 
 - **Base URL:** `https://vectorstore.kopachelli.workers.dev`
 - **Price:** 0.01 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
@@ -35,4 +35,4 @@ Example:
 
 Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
 
-Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 465 pay-per-call API products for AI agents.

@@ -8,7 +8,7 @@ networks: "eip155:8453"
 ---
 # entityresolve — x402 paid API
 
-Name → canonical Wikidata entity (QID, labels, aliases, key claims)
+Use when an agent encounters an ambiguous name - a company, person, place, or product - and needs the canonical entity behind it before reasoning or transacting. Resolves against Wikidata with disambiguation context, descriptions, and stable QIDs for downstream lookups.
 
 - **Base URL:** `https://entityresolve.kopachelli.workers.dev`
 - **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
@@ -35,4 +35,4 @@ Example:
 
 Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
 
-Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 465 pay-per-call API products for AI agents.

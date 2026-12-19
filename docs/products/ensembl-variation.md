@@ -8,7 +8,7 @@ networks: "eip155:8453+137+42161+480"
 ---
 # ensembl-variation — x402 paid API
 
-Ensembl Variation REST API: retrieve variant annotations (rs IDs) for any species, e.g. clinical significance, allele frequencies, consequence.
+Use when an agent needs known variant data - allele frequencies, clinical significance, population genetics - for specific genomic positions or genes from Ensembl Variation.
 
 - **Base URL:** `https://specfleet.kopachelli.workers.dev/ensembl-variation`
 - **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
@@ -52,4 +52,4 @@ Example:
 
 Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
 
-Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 465 pay-per-call API products for AI agents.

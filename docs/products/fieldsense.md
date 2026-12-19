@@ -8,7 +8,7 @@ networks: "eip155:8453+137+42161+480"
 ---
 # fieldsense — x402 paid API
 
-Sentinel-2 L2A satellite scene search & metadata via Element84 Earth Search STAC (no upstream key). Find cloud-free scenes over any lat/lon or bbox, get NDVI band assets (B04 red + B08 nir, 10m COGs), true-color thumbnails. Agriculture/remote-sensing data for agents. $0.005/call on Base/Polygon/Arbitrum/World.
+Use when an agent needs to know what is actually growing or changing at a location on Earth - crop health, vegetation cover, land change - rather than what a database claims. Sentinel-2 satellite scene discovery with cloud-cover filtering, NDVI band assets, thumbnails, and true-color imagery metadata.
 
 - **Base URL:** `https://fieldsense.kopachelli.workers.dev`
 - **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
@@ -40,4 +40,4 @@ Example:
 
 Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
 
-Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 465 pay-per-call API products for AI agents.

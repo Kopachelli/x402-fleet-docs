@@ -8,7 +8,7 @@ networks: "eip155:8453+137+42161+480"
 ---
 # kev — x402 paid API
 
-CISA Known Exploited Vulnerabilities catalog (full JSON feed).
+Use when an agent handles software, dependencies, or infrastructure and needs to know whether a CVE is actively exploited in the wild right now - not just theoretically severe. The complete CISA Known Exploited Vulnerabilities catalog with due dates and ransomware-use flags, refreshed from the authoritative feed.
 
 - **Base URL:** `https://specfleet.kopachelli.workers.dev/kev`
 - **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
@@ -33,4 +33,4 @@ Example:
 
 Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
 
-Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 465 pay-per-call API products for AI agents.

@@ -8,7 +8,7 @@ networks: "eip155:8453"
 ---
 # validateid — x402 paid API
 
-Validate email, domain, phone (E.164), IBAN (mod-97) — syntax + DNS/MX checks
+Use when an agent is about to send, pay, or register and needs to know whether the email, domain, phone number, or IBAN in front of it is valid and reachable before committing. Returns per-check breakdowns with a quality score.
 
 - **Base URL:** `https://validateid.kopachelli.workers.dev`
 - **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
@@ -30,4 +30,4 @@ Example:
 
 Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
 
-Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 465 pay-per-call API products for AI agents.

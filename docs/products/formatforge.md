@@ -8,7 +8,7 @@ networks: "eip155:8453"
 ---
 # formatforge — x402 paid API
 
-Text/data transforms: base64, URL-encode, case, sha256, json2csv, csv2json, md2html + more
+Use when an agent needs deterministic text or data transformation with zero model drift: base64, URL encoding, hashing, JSON/CSV conversion, Markdown, case and slug operations. Pure compute - same input, same output, every time, no upstream dependency.
 
 - **Base URL:** `https://formatforge.kopachelli.workers.dev`
 - **Price:** 0.005 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
@@ -30,4 +30,4 @@ Example:
 
 Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
 
-Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 465 pay-per-call API products for AI agents.

@@ -1,6 +1,6 @@
 # x402 fleet — product index
 
-476 pay-per-call API products for AI agents, USDC-settled via x402. Each page: endpoints, params, examples.
+465 pay-per-call API products for AI agents, USDC-settled via x402. Each page: endpoints, params, examples.
 
 Use the free job-based endpoint search first: `https://x402-catalog.kopachelli.workers.dev/v1/search?q=<job>`. The full machine catalog is at `/v1/catalog`.
 
@@ -18,22 +18,13 @@ Use the free job-based endpoint search first: `https://x402-catalog.kopachelli.w
 
 - [agri](products/agri.md)
 
-## ai (10)
+## ai (5)
 
 - [dossier](products/dossier.md)
 - [llmchat](products/llmchat.md)
-- [llmimage](products/llmimage.md)
-- [llmmedia](products/llmmedia.md)
-- [llmmodels](products/llmmodels.md)
 - [mentor](products/mentor.md)
 - [research](products/research.md)
 - [ultra](products/ultra.md)
-- [venicechat](products/venicechat.md)
-- [verdict](products/verdict.md)
-
-## air-quality (1)
-
-- [airquality](products/airquality.md)
 
 ## albion (1)
 
@@ -207,7 +198,7 @@ Use the free job-based endpoint search first: `https://x402-catalog.kopachelli.w
 
 - [cosmos-lcd](products/cosmos-lcd.md)
 
-## crypto (28)
+## crypto (27)
 
 - [bitfinex](products/bitfinex.md)
 - [bitstamp](products/bitstamp.md)
@@ -225,7 +216,6 @@ Use the free job-based endpoint search first: `https://x402-catalog.kopachelli.w
 - [fear-greed](products/fear-greed.md)
 - [flow](products/flow.md)
 - [gateio](products/gateio.md)
-- [geckoterminal](products/geckoterminal.md)
 - [gemini-exchange](products/gemini-exchange.md)
 - [huobi](products/huobi.md)
 - [kucoin](products/kucoin.md)
@@ -242,7 +232,7 @@ Use the free job-based endpoint search first: `https://x402-catalog.kopachelli.w
 
 - [pubdart](products/pubdart.md)
 
-## data (142)
+## data (141)
 
 - [arcgis-anchorage](products/arcgis-anchorage.md)
 - [arcgis-aurora](products/arcgis-aurora.md)
@@ -295,7 +285,6 @@ Use the free job-based endpoint search first: `https://x402-catalog.kopachelli.w
 - [owid](products/owid.md)
 - [paris-opendata](products/paris-opendata.md)
 - [pricefeed](products/pricefeed.md)
-- [searchproxy](products/searchproxy.md)
 - [socrata](products/socrata.md)
 - [socrata-act](products/socrata-act.md)
 - [socrata-auburn](products/socrata-auburn.md)
@@ -488,12 +477,11 @@ Use the free job-based endpoint search first: `https://x402-catalog.kopachelli.w
 
 - [xivapi](products/xivapi.md)
 
-## finance (7)
+## finance (6)
 
 - [ecb-rates](products/ecb-rates.md)
 - [frankfurter](products/frankfurter.md)
 - [frankfx](products/frankfx.md)
-- [fred](products/fred.md)
 - [nyfed-rates](products/nyfed-rates.md)
 - [sec-edgar](products/sec-edgar.md)
 - [worldbank](products/worldbank.md)
@@ -965,6 +953,10 @@ Use the free job-based endpoint search first: `https://x402-catalog.kopachelli.w
 - [timezone](products/timezone.md)
 - [worldtime](products/worldtime.md)
 
+## token-security (1)
+
+- [verdict](products/verdict.md)
+
 ## trivia (2)
 
 - [trivia](products/trivia.md)
@@ -1009,13 +1001,11 @@ Use the free job-based endpoint search first: `https://x402-catalog.kopachelli.w
 
 - [openvsx](products/openvsx.md)
 
-## weather (7)
+## weather (5)
 
 - [brightsky](products/brightsky.md)
 - [metno](products/metno.md)
-- [openmeteo](products/openmeteo.md)
 - [weather-gov](products/weather-gov.md)
-- [weatherapi](products/weatherapi.md)
 - [weatherhist](products/weatherhist.md)
 - [wttr](products/wttr.md)
 
@@ -1047,10 +1037,6 @@ Use the free job-based endpoint search first: `https://x402-catalog.kopachelli.w
 ## xkcd (1)
 
 - [xkcd](products/xkcd.md)
-
-## yahoo (1)
-
-- [yahoo-finance](products/yahoo-finance.md)
 
 ## yugioh (1)
 

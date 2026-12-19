@@ -8,7 +8,7 @@ networks: "eip155:8453+137+42161+480"
 ---
 # timeseries — x402 paid API
 
-Historical crypto market snapshots — every 12h we record ~6000 quotes for ~2000 USD-quoted instruments across mexc, gateio, bybit, okx, kraken into permanent D1 storage. Data accumulates and cannot be recreated retroactively. GET /v1/quotes (latest snapshot), /v1/quote/{symbol}, /v1/history/{symbol}, /v1/history/batch (20 symbols), /v1/snapshots (timestamps). POST /v1/collect $0.10 triggers an out-of-band snapshot.
+Use when an agent needs historical crypto market context - what a pair traded at in the past or the spread between exchanges - rather than a live quote. Archived snapshots and spread queries across MEXC, Gate.io, Bybit, OKX, and Kraken.
 
 - **Base URL:** `https://timeseries.kopachelli.workers.dev`
 - **Price:** 0.001-0.10 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
@@ -75,4 +75,4 @@ Example:
 
 Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
 
-Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 465 pay-per-call API products for AI agents.

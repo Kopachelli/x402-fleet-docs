@@ -8,7 +8,7 @@ networks: "eip155:8453+137+42161+480"
 ---
 # agentid — x402 paid API
 
-Mint verifiable signed session tokens for AI agents. POST /v1/session ($0.001) issues an HMAC-signed bearer token; because minting is paid, the session is bound on-chain to the payer wallet + tx hash. GET /v1/session/{sid} and POST /v1/verify are free — anyone can verify a token's signature, expiry, and bound payment.
+Use when an agent needs a portable proof of identity it can present to other services without paying again each time. Mints an HMAC-signed session token cryptographically bound to the payer wallet through the x402 payment itself, so any third party can verify it offline. Verification endpoints are free.
 
 - **Base URL:** `https://agentid.kopachelli.workers.dev`
 - **Price:** 0.01 USDC per call (x402, USDC on Base/Polygon/Arbitrum/World Chain)
@@ -48,4 +48,4 @@ Example:
 
 Or use the MCP server: `npx -y @kopachelli/x402-mcp` with `X402_PRIVATE_KEY` set — generated endpoint tools plus catalog/router access to every endpoint.
 
-Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 476 pay-per-call API products for AI agents.
+Part of the [Kopachelli x402 fleet](https://github.com/Kopachelli/x402-fleet-docs) — 465 pay-per-call API products for AI agents.
